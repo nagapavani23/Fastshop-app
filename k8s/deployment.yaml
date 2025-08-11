@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-frontend-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fastapi-frontend-backend
+  template:
+    metadata:
+      labels:
+        app: fastapi-frontend-backend
+    spec:
+      containers:
+        - name: backend
+          image: yourdockerhub/fastapi-backend:latest
+          ports:
+            - containerPort: 8000
+          # No volumeMount here, DB inside container filesystem
+        - name: frontend
+          image: yourdockerhub/frontend-nginx:latest
+          ports:
+            - containerPort: 80
